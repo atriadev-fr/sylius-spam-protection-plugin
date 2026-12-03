@@ -8,6 +8,17 @@ changes.
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin moves to Atriadev: the package is now `atriadev/sylius-spam-protection-plugin`, and its namespace
+  `Atriadev\SyliusSpamProtectionPlugin`. Replace `atriametal/sylius-spam-protection-plugin` in your `composer.json`,
+  and `Atriametal\SyliusSpamProtectionPlugin\AtriametalSyliusSpamProtectionPlugin` with
+  `Atriadev\SyliusSpamProtectionPlugin\AtriadevSyliusSpamProtectionPlugin` in `config/bundles.php`.
+- The blocks of the template events and Twig hooks are renamed `atriadev_spam_protection` and
+  `atriadev_spam_protection_error`, the parameters `atriadev_sylius_spam_protection.suspicious_subject_prefix` and
+  `atriadev_sylius_spam_protection.suspicious_email_codes`, and the template namespace
+  `@AtriadevSyliusSpamProtectionPlugin`: rename them where your configuration uses them.
+
 ## [0.5.0] - 2026-11-12
 
 ### Added
@@ -102,11 +113,11 @@ changes.
   through the shop template events. Supports Sylius 1.12 to 1.14 and requires
   florentingarnier/spam-protection-bundle 0.2.
 
-[Unreleased]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.5.0...HEAD
-[0.5.0]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.3.1...v0.4.0
-[0.3.1]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/atriametal/sylius-spam-protection-plugin/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/atriametal/sylius-spam-protection-plugin/releases/tag/v0.1.0
+[Unreleased]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/releases/tag/v0.1.0

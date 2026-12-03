@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-spam-protection-plugin package.
+ * This file is part of the atriadev/sylius-spam-protection-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\ContactTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\CustomerRegistrationTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\LiveComponentRenderTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\UserRequestPasswordResetTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Mailer\SuspiciousSubmissionSubjectListener;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\ContactTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\CustomerRegistrationTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\LiveComponentRenderTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\UserRequestPasswordResetTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Mailer\SuspiciousSubmissionSubjectListener;
 use FlorentinGarnier\SpamProtection\IpReputation\IpReputation;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
@@ -23,8 +23,8 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $container): void {
     $container->parameters()
-        ->set('atriametal_sylius_spam_protection.suspicious_subject_prefix', '[Spam?] ')
-        ->set('atriametal_sylius_spam_protection.suspicious_email_codes', ['contact_request']);
+        ->set('atriadev_sylius_spam_protection.suspicious_subject_prefix', '[Spam?] ')
+        ->set('atriadev_sylius_spam_protection.suspicious_email_codes', ['contact_request']);
 
     $services = $container->services();
 
@@ -38,8 +38,8 @@ return static function (ContainerConfigurator $container): void {
         ->args([
             service(IpReputation::class),
             service('request_stack'),
-            param('atriametal_sylius_spam_protection.suspicious_subject_prefix'),
-            param('atriametal_sylius_spam_protection.suspicious_email_codes'),
+            param('atriadev_sylius_spam_protection.suspicious_subject_prefix'),
+            param('atriadev_sylius_spam_protection.suspicious_email_codes'),
         ])
         ->tag('kernel.event_listener', ['event' => 'sylius.email_send.pre_send']);
 };

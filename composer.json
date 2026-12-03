@@ -1,20 +1,20 @@
 {
-    "name": "atriametal/sylius-spam-protection-plugin",
+    "name": "atriadev/sylius-spam-protection-plugin",
     "description": "Protects the Sylius shop contact, registration and password reset forms with florentingarnier/spam-protection-bundle.",
     "type": "sylius-plugin",
     "license": "MIT",
-    "homepage": "https://github.com/atriametal/sylius-spam-protection-plugin",
+    "homepage": "https://github.com/atriadev-fr/sylius-spam-protection-plugin",
     "authors": [
         {
-            "name": "Atriametal",
+            "name": "Atriadev",
             "email": "contact@kemp.fr",
-            "homepage": "https://github.com/atriametal"
+            "homepage": "https://github.com/atriadev-fr"
         }
     ],
     "support": {
-        "issues": "https://github.com/atriametal/sylius-spam-protection-plugin/issues",
-        "source": "https://github.com/atriametal/sylius-spam-protection-plugin",
-        "security": "https://github.com/atriametal/sylius-spam-protection-plugin/security/policy"
+        "issues": "https://github.com/atriadev-fr/sylius-spam-protection-plugin/issues",
+        "source": "https://github.com/atriadev-fr/sylius-spam-protection-plugin",
+        "security": "https://github.com/atriadev-fr/sylius-spam-protection-plugin/security/policy"
     },
     "keywords": [
         "sylius",
@@ -61,12 +61,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Atriametal\\SyliusSpamProtectionPlugin\\": "src/"
+            "Atriadev\\SyliusSpamProtectionPlugin\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\Atriametal\\SyliusSpamProtectionPlugin\\": "tests/"
+            "Tests\\Atriadev\\SyliusSpamProtectionPlugin\\": "tests/"
         }
     },
     "prefer-stable": true,
