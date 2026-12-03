@@ -15,4 +15,4 @@
 - [ ] `vendor/bin/phpunit`, `vendor/bin/ecs check` and `vendor/bin/phpstan analyse` pass
 - [ ] I updated the documentation (README) if the behavior or the API changed
 - [ ] I described the change in the `Unreleased` section of CHANGELOG.md
-- [ ] I have read the [Code of Conduct](https://github.com/atriametal/sylius-spam-protection-plugin/blob/main/CODE_OF_CONDUCT.md)
+- [ ] I have read the [Code of Conduct](https://github.com/atriadev-fr/sylius-spam-protection-plugin/blob/main/CODE_OF_CONDUCT.md)

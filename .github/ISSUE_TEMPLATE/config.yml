@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/atriametal/sylius-spam-protection-plugin/security/advisories/new
+    url: https://github.com/atriadev-fr/sylius-spam-protection-plugin/security/advisories/new
     about: Report security issues privately, never in a public issue.

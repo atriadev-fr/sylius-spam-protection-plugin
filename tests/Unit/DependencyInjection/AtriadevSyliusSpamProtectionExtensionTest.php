@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-spam-protection-plugin package.
+ * This file is part of the atriadev/sylius-spam-protection-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,31 +11,31 @@
 
 declare(strict_types=1);
 
-namespace Tests\Atriametal\SyliusSpamProtectionPlugin\Unit\DependencyInjection;
+namespace Tests\Atriadev\SyliusSpamProtectionPlugin\Unit\DependencyInjection;
 
-use Atriametal\SyliusSpamProtectionPlugin\DependencyInjection\AtriametalSyliusSpamProtectionExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\ContactTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\CustomerRegistrationTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\LiveComponentRenderTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Form\Extension\UserRequestPasswordResetTypeExtension;
-use Atriametal\SyliusSpamProtectionPlugin\Mailer\SuspiciousSubmissionSubjectListener;
+use Atriadev\SyliusSpamProtectionPlugin\DependencyInjection\AtriadevSyliusSpamProtectionExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\ContactTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\CustomerRegistrationTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\LiveComponentRenderTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Form\Extension\UserRequestPasswordResetTypeExtension;
+use Atriadev\SyliusSpamProtectionPlugin\Mailer\SuspiciousSubmissionSubjectListener;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-#[CoversClass(AtriametalSyliusSpamProtectionExtension::class)]
-final class AtriametalSyliusSpamProtectionExtensionTest extends TestCase
+#[CoversClass(AtriadevSyliusSpamProtectionExtension::class)]
+final class AtriadevSyliusSpamProtectionExtensionTest extends TestCase
 {
-    private const TEMPLATE = '@AtriametalSyliusSpamProtectionPlugin/spam_protection.html.twig';
+    private const TEMPLATE = '@AtriadevSyliusSpamProtectionPlugin/spam_protection.html.twig';
 
-    private const ERROR_TEMPLATE = '@AtriametalSyliusSpamProtectionPlugin/spam_protection_error.html.twig';
+    private const ERROR_TEMPLATE = '@AtriadevSyliusSpamProtectionPlugin/spam_protection_error.html.twig';
 
     public function testItRegistersTheFormTypeExtensions(): void
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusSpamProtectionExtension())->load([], $container);
+        (new AtriadevSyliusSpamProtectionExtension())->load([], $container);
 
         foreach ([ContactTypeExtension::class, CustomerRegistrationTypeExtension::class, UserRequestPasswordResetTypeExtension::class, LiveComponentRenderTypeExtension::class] as $extension) {
             self::assertTrue($container->getDefinition($extension)->hasTag('form.type_extension'), $extension);
@@ -46,11 +46,11 @@ final class AtriametalSyliusSpamProtectionExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusSpamProtectionExtension())->load([], $container);
+        (new AtriadevSyliusSpamProtectionExtension())->load([], $container);
 
         self::assertSame([['event' => 'sylius.email_send.pre_send']], $container->getDefinition(SuspiciousSubmissionSubjectListener::class)->getTag('kernel.event_listener'));
-        self::assertSame('[Spam?] ', $container->getParameter('atriametal_sylius_spam_protection.suspicious_subject_prefix'));
-        self::assertSame(['contact_request'], $container->getParameter('atriametal_sylius_spam_protection.suspicious_email_codes'));
+        self::assertSame('[Spam?] ', $container->getParameter('atriadev_sylius_spam_protection.suspicious_subject_prefix'));
+        self::assertSame(['contact_request'], $container->getParameter('atriadev_sylius_spam_protection.suspicious_email_codes'));
     }
 
     /**
@@ -64,12 +64,12 @@ final class AtriametalSyliusSpamProtectionExtensionTest extends TestCase
 
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusSpamProtectionExtension())->prepend($container);
+        (new AtriadevSyliusSpamProtectionExtension())->prepend($container);
 
         $config = $container->getExtensionConfig('sylius_ui');
         foreach (['sylius.shop.contact.request.form', 'sylius.shop.register.form', 'sylius.shop.request_password_reset_token.form'] as $event) {
-            self::assertSame(self::TEMPLATE, self::get($config, 0, 'events', $event, 'blocks', 'atriametal_spam_protection', 'template'), $event);
-            self::assertSame(self::ERROR_TEMPLATE, self::get($config, 0, 'events', $event, 'blocks', 'atriametal_spam_protection_error', 'template'), $event);
+            self::assertSame(self::TEMPLATE, self::get($config, 0, 'events', $event, 'blocks', 'atriadev_spam_protection', 'template'), $event);
+            self::assertSame(self::ERROR_TEMPLATE, self::get($config, 0, 'events', $event, 'blocks', 'atriadev_spam_protection_error', 'template'), $event);
         }
     }
 
@@ -84,12 +84,12 @@ final class AtriametalSyliusSpamProtectionExtensionTest extends TestCase
 
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusSpamProtectionExtension())->prepend($container);
+        (new AtriadevSyliusSpamProtectionExtension())->prepend($container);
 
         $config = $container->getExtensionConfig('sylius_twig_hooks');
         foreach (['sylius_shop.contact.contact_request.content.form', 'sylius_shop.account.register.content.form', 'sylius_shop.account.forgotten_password.content.form_container.form'] as $hook) {
-            self::assertSame(self::TEMPLATE, self::get($config, 0, 'hooks', $hook, 'atriametal_spam_protection', 'template'), $hook);
-            self::assertSame(self::ERROR_TEMPLATE, self::get($config, 0, 'hooks', $hook, 'atriametal_spam_protection_error', 'template'), $hook);
+            self::assertSame(self::TEMPLATE, self::get($config, 0, 'hooks', $hook, 'atriadev_spam_protection', 'template'), $hook);
+            self::assertSame(self::ERROR_TEMPLATE, self::get($config, 0, 'hooks', $hook, 'atriadev_spam_protection_error', 'template'), $hook);
         }
         self::assertSame([], $container->getExtensionConfig('sylius_ui'));
     }
