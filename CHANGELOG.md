@@ -8,6 +8,8 @@ changes.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-03
+
 ### Changed
 
 - The plugin moves to Atriadev: the package is now `atriadev/sylius-spam-protection-plugin`, and its namespace
@@ -113,7 +115,8 @@ changes.
   through the shop template events. Supports Sylius 1.12 to 1.14 and requires
   florentingarnier/spam-protection-bundle 0.2.
 
-[Unreleased]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/atriadev-fr/sylius-spam-protection-plugin/compare/v0.3.0...v0.3.1
