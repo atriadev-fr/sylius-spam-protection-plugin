@@ -84,7 +84,12 @@
                     "PKSA-8kfs-m8zw-ggzs": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
                     "PKSA-3ncz-km6v-5vjr": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
                     "PKSA-gs8r-6kz6-pp56": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
-                    "PKSA-gnn4-pxdg-q76m": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform."
+                    "PKSA-gnn4-pxdg-q76m": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
+                    "PKSA-6qnp-f1m6-z5rd": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
+                    "PKSA-4tv9-q4tx-dtbw": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
+                    "PKSA-xfg8-539h-2dnq": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
+                    "PKSA-7hp8-6jmc-8rnm": "Sylius 1.14 requires api-platform/core 2.7, which has no patched release. This plugin does not use API Platform.",
+                    "PKSA-gxrx-sxdy-684f": "Sylius 1.14 requires lcobucci/jwt 3 or 4, which have no patched release. This plugin does not use JWT."
                 }
             }
         }
